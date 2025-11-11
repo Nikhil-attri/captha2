@@ -19,9 +19,11 @@ export default function Index() {
               <a href="#features" className="text-slate-600 hover:text-slate-900 transition">Features</a>
               <a href="#how-it-works" className="text-slate-600 hover:text-slate-900 transition">How It Works</a>
               <Link to="/install" className="text-slate-600 hover:text-slate-900 transition">Install</Link>
-              <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-                Download Extension
-              </Button>
+              <Link to="/install">
+                <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  Download Extension
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
