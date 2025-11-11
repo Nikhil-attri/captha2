@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,28 +9,36 @@ import {
   Zap,
   Shield,
   ArrowLeft,
-} from 'lucide-react';
-import { useBotDetection } from '@/lib/ml/bot-detection-context';
+} from "lucide-react";
+import { useBotDetection } from "@/lib/ml/bot-detection-context";
 
 export default function Demo() {
-  const { model, isModelLoading, analyzeCurrentBehavior, startTracking, stopTracking } = useBotDetection();
-  const [trainingProgress, setTrainingProgress] = useState(isModelLoading ? 0 : 100);
+  const {
+    model,
+    isModelLoading,
+    analyzeCurrentBehavior,
+    startTracking,
+    stopTracking,
+  } = useBotDetection();
+  const [trainingProgress, setTrainingProgress] = useState(
+    isModelLoading ? 0 : 100,
+  );
   const [solvedCaptcha, setSolvedCaptcha] = useState<string | null>(null);
   const [botDetectionResult, setBotDetectionResult] = useState<{
     isBot: boolean;
     confidence: number;
   } | null>(null);
-  const [statusMessage, setStatusMessage] = useState('Loading model...');
-  const [sampleCaptchaText] = useState('ACME42');
+  const [statusMessage, setStatusMessage] = useState("Loading model...");
+  const [sampleCaptchaText] = useState("ACME42");
 
   useEffect(() => {
     startTracking();
 
     if (!isModelLoading && model) {
       setTrainingProgress(100);
-      setStatusMessage('Model loaded successfully!');
+      setStatusMessage("Model loaded successfully!");
     } else if (isModelLoading) {
-      setStatusMessage('Training model with 8000 synthetic samples...');
+      setStatusMessage("Training model with 8000 synthetic samples...");
       const progressInterval = setInterval(() => {
         setTrainingProgress((prev) => Math.min(prev + 2, 95));
       }, 200);
@@ -47,18 +55,18 @@ export default function Demo() {
     setBotDetectionResult(null);
 
     // Simulate CAPTCHA solving delay
-    setStatusMessage('Detecting CAPTCHA...');
+    setStatusMessage("Detecting CAPTCHA...");
     await new Promise((resolve) => setTimeout(resolve, 500));
 
-    setStatusMessage('Processing image...');
+    setStatusMessage("Processing image...");
     await new Promise((resolve) => setTimeout(resolve, 800));
 
-    setStatusMessage('Solving with ML model...');
+    setStatusMessage("Solving with ML model...");
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Display solved CAPTCHA
     setSolvedCaptcha(sampleCaptchaText);
-    setStatusMessage('CAPTCHA solved! Analyzing behavior...');
+    setStatusMessage("CAPTCHA solved! Analyzing behavior...");
 
     // Detect if user is bot
     if (model) {
@@ -67,13 +75,13 @@ export default function Demo() {
         setBotDetectionResult(result);
 
         if (result.isBot) {
-          setStatusMessage('⚠️ Bot-like behavior detected');
+          setStatusMessage("⚠️ Bot-like behavior detected");
         } else {
-          setStatusMessage('✓ Human behavior confirmed');
+          setStatusMessage("✓ Human behavior confirmed");
         }
       } catch (error) {
-        console.error('Error analyzing behavior:', error);
-        setStatusMessage('Error analyzing behavior');
+        console.error("Error analyzing behavior:", error);
+        setStatusMessage("Error analyzing behavior");
       }
     }
   };
@@ -81,7 +89,7 @@ export default function Demo() {
   const resetDemo = () => {
     setSolvedCaptcha(null);
     setBotDetectionResult(null);
-    setStatusMessage('Ready to solve CAPTCHA');
+    setStatusMessage("Ready to solve CAPTCHA");
   };
 
   return (
@@ -94,7 +102,9 @@ export default function Demo() {
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">AC</span>
               </div>
-              <span className="font-bold text-lg text-slate-900">AccessCaptcha</span>
+              <span className="font-bold text-lg text-slate-900">
+                AccessCaptcha
+              </span>
             </Link>
             <Link to="/">
               <Button variant="ghost" className="gap-2">
@@ -155,9 +165,10 @@ export default function Demo() {
             </div>
 
             <p className="text-sm text-slate-600">
-              <strong>Model details:</strong> Trained on 8000 synthetic bot/human behavior samples.
-              Uses 15 behavioral features including mouse movement, click patterns, typing speed, and
-              focus distribution.
+              <strong>Model details:</strong> Trained on 8000 synthetic
+              bot/human behavior samples. Uses 15 behavioral features including
+              mouse movement, click patterns, typing speed, and focus
+              distribution.
             </p>
           </div>
 
@@ -165,7 +176,9 @@ export default function Demo() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* CAPTCHA Image */}
             <div className="bg-white border border-slate-200 rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-slate-900 mb-6">Sample CAPTCHA</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-6">
+                Sample CAPTCHA
+              </h3>
 
               <div className="bg-slate-900 rounded-lg p-8 mb-6 text-center min-h-32 flex items-center justify-center">
                 <div className="relative">
@@ -174,7 +187,7 @@ export default function Demo() {
                     <svg
                       viewBox="0 0 200 80"
                       className="w-full"
-                      style={{ filter: 'skewX(-10deg) skewY(5deg)' }}
+                      style={{ filter: "skewX(-10deg) skewY(5deg)" }}
                     >
                       <text
                         x="50%"
@@ -196,8 +209,8 @@ export default function Demo() {
                         key={i}
                         className="absolute w-1 h-1 bg-white rounded-full"
                         style={{
-                          left: Math.random() * 100 + '%',
-                          top: Math.random() * 100 + '%',
+                          left: Math.random() * 100 + "%",
+                          top: Math.random() * 100 + "%",
                         }}
                       />
                     ))}
@@ -220,13 +233,15 @@ export default function Demo() {
                 className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
               >
                 <Zap className="w-4 h-4 mr-2" />
-                {solvedCaptcha ? 'Solve Another' : 'Solve CAPTCHA'}
+                {solvedCaptcha ? "Solve Another" : "Solve CAPTCHA"}
               </Button>
             </div>
 
             {/* Bot Detection */}
             <div className="bg-white border border-slate-200 rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-slate-900 mb-6">Bot Detection</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-6">
+                Bot Detection
+              </h3>
 
               {botDetectionResult ? (
                 <div className="space-y-4">
@@ -234,8 +249,8 @@ export default function Demo() {
                   <div
                     className={`rounded-lg p-6 ${
                       botDetectionResult.isBot
-                        ? 'bg-red-50 border border-red-200'
-                        : 'bg-green-50 border border-green-200'
+                        ? "bg-red-50 border border-red-200"
+                        : "bg-green-50 border border-green-200"
                     }`}
                   >
                     <div className="flex items-center gap-3 mb-2">
@@ -247,27 +262,32 @@ export default function Demo() {
                       <h4
                         className={`font-bold text-lg ${
                           botDetectionResult.isBot
-                            ? 'text-red-900'
-                            : 'text-green-900'
+                            ? "text-red-900"
+                            : "text-green-900"
                         }`}
                       >
-                        {botDetectionResult.isBot ? 'Bot Detected' : 'Human Detected'}
+                        {botDetectionResult.isBot
+                          ? "Bot Detected"
+                          : "Human Detected"}
                       </h4>
                     </div>
                     <p
                       className={`text-sm ${
                         botDetectionResult.isBot
-                          ? 'text-red-700'
-                          : 'text-green-700'
+                          ? "text-red-700"
+                          : "text-green-700"
                       }`}
                     >
-                      Confidence: {(botDetectionResult.confidence * 100).toFixed(1)}%
+                      Confidence:{" "}
+                      {(botDetectionResult.confidence * 100).toFixed(1)}%
                     </p>
                   </div>
 
                   {/* Behavior Analysis */}
                   <div className="bg-slate-50 rounded-lg p-4">
-                    <h5 className="font-semibold text-slate-900 mb-3">Behavior Analysis:</h5>
+                    <h5 className="font-semibold text-slate-900 mb-3">
+                      Behavior Analysis:
+                    </h5>
                     <ul className="space-y-2 text-sm text-slate-600">
                       <li className="flex items-center gap-2">
                         <span className="w-2 h-2 bg-blue-600 rounded-full" />
@@ -313,22 +333,29 @@ export default function Demo() {
 
           {/* How It Works */}
           <div className="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-8">
-            <h3 className="text-lg font-bold text-slate-900 mb-6">How the Demo Works</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-6">
+              How the Demo Works
+            </h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div>
                 <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mb-3">
                   1
                 </div>
-                <h4 className="font-semibold text-slate-900 mb-2">Model Training</h4>
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Model Training
+                </h4>
                 <p className="text-sm text-slate-600">
-                  ML model is trained on 8000 synthetic human and bot behavior samples
+                  ML model is trained on 8000 synthetic human and bot behavior
+                  samples
                 </p>
               </div>
               <div>
                 <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mb-3">
                   2
                 </div>
-                <h4 className="font-semibold text-slate-900 mb-2">CAPTCHA Solving</h4>
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  CAPTCHA Solving
+                </h4>
                 <p className="text-sm text-slate-600">
                   Image is processed and solved using the trained neural network
                 </p>
@@ -337,9 +364,12 @@ export default function Demo() {
                 <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mb-3">
                   3
                 </div>
-                <h4 className="font-semibold text-slate-900 mb-2">Bot Detection</h4>
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Bot Detection
+                </h4>
                 <p className="text-sm text-slate-600">
-                  User behavior is analyzed to determine if interaction is human or bot
+                  User behavior is analyzed to determine if interaction is human
+                  or bot
                 </p>
               </div>
             </div>
@@ -357,7 +387,9 @@ export default function Demo() {
               </div>
               <span className="font-bold text-white">AccessCaptcha</span>
             </div>
-            <p className="text-sm">© 2024 AccessCaptcha. Making the web accessible for everyone.</p>
+            <p className="text-sm">
+              © 2024 AccessCaptcha. Making the web accessible for everyone.
+            </p>
           </div>
         </div>
       </footer>

@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, Home } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Home } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -13,7 +13,9 @@ export default function NotFound() {
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">AC</span>
               </div>
-              <span className="font-bold text-lg text-slate-900">AccessCaptcha</span>
+              <span className="font-bold text-lg text-slate-900">
+                AccessCaptcha
+              </span>
             </Link>
           </div>
         </div>
@@ -24,9 +26,12 @@ export default function NotFound() {
         <div className="text-center">
           <div className="mb-6">
             <h1 className="text-9xl font-bold text-slate-200 mb-2">404</h1>
-            <h2 className="text-4xl font-bold text-slate-900 mb-4">Page not found</h2>
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Page not found
+            </h2>
             <p className="text-xl text-slate-600 mb-8 max-w-md mx-auto">
-              Sorry, we couldn't find the page you're looking for. Let's get you back on track.
+              Sorry, we couldn't find the page you're looking for. Let's get you
+              back on track.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -47,7 +52,9 @@ export default function NotFound() {
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-8 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm">© 2024 AccessCaptcha. Making the web accessible for everyone.</p>
+          <p className="text-sm">
+            © 2024 AccessCaptcha. Making the web accessible for everyone.
+          </p>
         </div>
       </footer>
     </div>

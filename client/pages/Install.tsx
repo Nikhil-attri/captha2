@@ -1,7 +1,16 @@
-import { Download, CheckCircle2, Settings, AlertCircle, Chrome, FileJson, FileCode, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+  Download,
+  CheckCircle2,
+  Settings,
+  AlertCircle,
+  Chrome,
+  FileJson,
+  FileCode,
+  Users,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function Install() {
   return (
@@ -14,10 +23,17 @@ export default function Install() {
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">AC</span>
               </div>
-              <span className="font-bold text-lg text-slate-900">AccessCaptcha</span>
+              <span className="font-bold text-lg text-slate-900">
+                AccessCaptcha
+              </span>
             </Link>
             <div className="hidden md:flex items-center gap-8">
-              <Link to="/" className="text-slate-600 hover:text-slate-900 transition">Back to Home</Link>
+              <Link
+                to="/"
+                className="text-slate-600 hover:text-slate-900 transition"
+              >
+                Back to Home
+              </Link>
             </div>
           </div>
         </div>
@@ -54,13 +70,16 @@ export default function Install() {
                     Download from Chrome Web Store
                   </h2>
                   <p className="text-slate-600 mb-4">
-                    Click the button below to go to the Chrome Web Store and add AccessCaptcha to your browser.
+                    Click the button below to go to the Chrome Web Store and add
+                    AccessCaptcha to your browser.
                   </p>
                   <Button
                     className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                     onClick={() => {
                       // In a real app, this would link to the Chrome Web Store
-                      alert('Open Chrome Web Store: https://chrome.google.com/webstore/detail/accesscaptcha\n\nIn production, this button would redirect to the Chrome Web Store listing.');
+                      alert(
+                        "Open Chrome Web Store: https://chrome.google.com/webstore/detail/accesscaptcha\n\nIn production, this button would redirect to the Chrome Web Store listing.",
+                      );
                     }}
                   >
                     <Chrome className="w-5 h-5 mr-2" />
@@ -84,7 +103,8 @@ export default function Install() {
                     Configure Your Settings
                   </h2>
                   <p className="text-slate-600 mb-4">
-                    After installation, click the AccessCaptcha icon in your toolbar to open the settings popup. You can customize:
+                    After installation, click the AccessCaptcha icon in your
+                    toolbar to open the settings popup. You can customize:
                   </p>
                   <ul className="space-y-2 text-slate-600">
                     <li className="flex items-center gap-2">
@@ -118,11 +138,14 @@ export default function Install() {
                     Start Browsing Freely
                   </h2>
                   <p className="text-slate-600 mb-4">
-                    That's it! AccessCaptcha will now automatically detect and solve CAPTCHAs on any website you visit. You'll see a notification when a CAPTCHA is solved.
+                    That's it! AccessCaptcha will now automatically detect and
+                    solve CAPTCHAs on any website you visit. You'll see a
+                    notification when a CAPTCHA is solved.
                   </p>
                   <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                     <p className="text-sm text-green-900">
-                      ✓ No configuration needed • ✓ Runs automatically • ✓ Works on all major websites
+                      ✓ No configuration needed • ✓ Runs automatically • ✓ Works
+                      on all major websites
                     </p>
                   </div>
                 </div>
@@ -134,7 +157,9 @@ export default function Install() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* System Requirements */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">System Requirements</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-4">
+                System Requirements
+              </h3>
               <ul className="space-y-3 text-slate-600">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-blue-600 flex-shrink-0" />
@@ -157,7 +182,9 @@ export default function Install() {
 
             {/* Privacy & Security */}
             <div className="bg-blue-50 border border-blue-200 rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">Privacy & Security</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-4">
+                Privacy & Security
+              </h3>
               <ul className="space-y-3 text-slate-600">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-blue-600 flex-shrink-0" />
@@ -181,40 +208,49 @@ export default function Install() {
 
           {/* FAQ */}
           <div className="mt-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8">Frequently Asked Questions</h2>
+            <h2 className="text-3xl font-bold text-slate-900 mb-8">
+              Frequently Asked Questions
+            </h2>
             <div className="space-y-4">
               {[
                 {
                   q: "Does AccessCaptcha work offline?",
-                  a: "Yes! The ML models are embedded locally, so AccessCaptcha works without internet for most CAPTCHA types. Some modern CAPTCHAs may require connectivity."
+                  a: "Yes! The ML models are embedded locally, so AccessCaptcha works without internet for most CAPTCHA types. Some modern CAPTCHAs may require connectivity.",
                 },
                 {
                   q: "Is my data safe?",
-                  a: "Absolutely. AccessCaptcha processes everything locally on your device. No images, audio, or personal data is sent to any server."
+                  a: "Absolutely. AccessCaptcha processes everything locally on your device. No images, audio, or personal data is sent to any server.",
                 },
                 {
                   q: "Which websites does it work on?",
-                  a: "AccessCaptcha works on any website that uses CAPTCHAs. This includes sites using reCAPTCHA, hCaptcha, and classic text-based CAPTCHAs."
+                  a: "AccessCaptcha works on any website that uses CAPTCHAs. This includes sites using reCAPTCHA, hCaptcha, and classic text-based CAPTCHAs.",
                 },
                 {
                   q: "How accurate is the solving?",
-                  a: "AccessCaptcha's AI models are trained on thousands of CAPTCHA examples. Success rates are typically 85-95% depending on CAPTCHA complexity."
+                  a: "AccessCaptcha's AI models are trained on thousands of CAPTCHA examples. Success rates are typically 85-95% depending on CAPTCHA complexity.",
                 },
                 {
                   q: "Can I report a bug or suggest features?",
-                  a: "Yes! Visit our GitHub repository to report issues, suggest features, or contribute to the project."
+                  a: "Yes! Visit our GitHub repository to report issues, suggest features, or contribute to the project.",
                 },
                 {
                   q: "Is there a cost?",
-                  a: "AccessCaptcha is completely free and open source. There are no hidden costs or premium versions."
-                }
+                  a: "AccessCaptcha is completely free and open source. There are no hidden costs or premium versions.",
+                },
               ].map((item, idx) => (
-                <details key={idx} className="group bg-white border border-slate-200 rounded-lg p-6 cursor-pointer hover:border-slate-300 transition">
+                <details
+                  key={idx}
+                  className="group bg-white border border-slate-200 rounded-lg p-6 cursor-pointer hover:border-slate-300 transition"
+                >
                   <summary className="flex items-center justify-between font-semibold text-slate-900">
                     <span>{item.q}</span>
-                    <span className="text-slate-400 group-open:rotate-180 transition">▼</span>
+                    <span className="text-slate-400 group-open:rotate-180 transition">
+                      ▼
+                    </span>
                   </summary>
-                  <p className="mt-4 text-slate-600 leading-relaxed">{item.a}</p>
+                  <p className="mt-4 text-slate-600 leading-relaxed">
+                    {item.a}
+                  </p>
                 </details>
               ))}
             </div>
@@ -224,7 +260,11 @@ export default function Install() {
           <Alert className="mt-16 bg-amber-50 border-amber-200">
             <AlertCircle className="h-4 w-4 text-amber-600" />
             <AlertDescription className="text-amber-800">
-              <strong>Note for Accessibility:</strong> While AccessCaptcha is designed to assist users with disabilities, always ensure you're using it in compliance with website terms of service. The official audio CAPTCHA accessibility path (provided by most services) is always recommended as a primary solution.
+              <strong>Note for Accessibility:</strong> While AccessCaptcha is
+              designed to assist users with disabilities, always ensure you're
+              using it in compliance with website terms of service. The official
+              audio CAPTCHA accessibility path (provided by most services) is
+              always recommended as a primary solution.
             </AlertDescription>
           </Alert>
         </div>
@@ -240,7 +280,9 @@ export default function Install() {
               </div>
               <span className="font-bold text-white">AccessCaptcha</span>
             </div>
-            <p className="text-sm">© 2024 AccessCaptcha. Making the web accessible for everyone.</p>
+            <p className="text-sm">
+              © 2024 AccessCaptcha. Making the web accessible for everyone.
+            </p>
           </div>
         </div>
       </footer>
