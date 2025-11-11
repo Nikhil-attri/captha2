@@ -217,10 +217,12 @@ export default function Index() {
           <p className="text-xl mb-8 opacity-90">
             Join thousands of users with disabilities who are reclaiming their web accessibility
           </p>
-          <Button className="bg-white text-blue-600 hover:bg-slate-100 h-12 px-8 text-base font-semibold">
-            <ArrowRight className="w-5 h-5 mr-2" />
-            Get AccessCaptcha Now
-          </Button>
+          <Link to="/install">
+            <Button className="bg-white text-blue-600 hover:bg-slate-100 h-12 px-8 text-base font-semibold">
+              <ArrowRight className="w-5 h-5 mr-2" />
+              Get AccessCaptcha Now
+            </Button>
+          </Link>
         </div>
       </section>
 
