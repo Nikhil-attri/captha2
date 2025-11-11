@@ -144,7 +144,7 @@ export default function Demo() {
             <div className="mb-4">
               <div className="flex justify-between text-sm text-slate-600 mb-2">
                 <span>{statusMessage}</span>
-                <span>{trainingProgress}%</span>
+                <span>{Math.floor(trainingProgress)}%</span>
               </div>
               <div className="w-full bg-slate-200 rounded-full h-2">
                 <div
