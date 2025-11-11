@@ -43,13 +43,17 @@ export default function Index() {
                 AccessCaptcha is a browser extension that automatically detects and solves CAPTCHAs for users with disabilities. No more frustration. Just seamless web browsing.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 h-12 px-8 text-base">
-                  <ArrowRight className="w-5 h-5 mr-2" />
-                  Download for Chrome
-                </Button>
-                <Button variant="outline" className="h-12 px-8 text-base border-slate-300">
-                  View Demo
-                </Button>
+                <Link to="/install">
+                  <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 h-12 px-8 text-base">
+                    <ArrowRight className="w-5 h-5 mr-2" />
+                    Download for Chrome
+                  </Button>
+                </Link>
+                <Link to="/demo">
+                  <Button variant="outline" className="h-12 px-8 text-base border-slate-300">
+                    View Demo
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="relative h-96 sm:h-full">
