@@ -126,7 +126,7 @@ export default function Demo() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-slate-900">Model Status</h2>
               <div className="flex items-center gap-2">
-                {isLoading ? (
+                {isModelLoading ? (
                   <div className="flex items-center gap-2 text-amber-600">
                     <RefreshCw className="w-5 h-5 animate-spin" />
                     <span>Initializing...</span>
