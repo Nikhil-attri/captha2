@@ -62,14 +62,18 @@ export default function Demo() {
 
     // Detect if user is bot
     if (model) {
-      const features = behaviorTracker.extractFeatures();
-      const result = classifyBehavior(model, features, 0.5);
-      setBotDetectionResult(result);
+      try {
+        const result = await analyzeCurrentBehavior();
+        setBotDetectionResult(result);
 
-      if (result.isBot) {
-        setStatusMessage('⚠️ Bot-like behavior detected');
-      } else {
-        setStatusMessage('✓ Human behavior confirmed');
+        if (result.isBot) {
+          setStatusMessage('⚠️ Bot-like behavior detected');
+        } else {
+          setStatusMessage('✓ Human behavior confirmed');
+        }
+      } catch (error) {
+        console.error('Error analyzing behavior:', error);
+        setStatusMessage('Error analyzing behavior');
       }
     }
   };
