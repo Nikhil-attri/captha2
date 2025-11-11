@@ -10,55 +10,37 @@ import {
   Shield,
   ArrowLeft,
 } from 'lucide-react';
-import * as tf from '@tensorflow/tfjs';
-import { trainModel, loadModel, saveModel, classifyBehavior } from '@/lib/ml/model';
-import { BehaviorTracker } from '@/lib/ml/behavior-tracker';
+import { useBotDetection } from '@/lib/ml/bot-detection-context';
 
 export default function Demo() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [model, setModel] = useState<tf.Sequential | null>(null);
-  const [trainingProgress, setTrainingProgress] = useState(0);
+  const { model, isModelLoading, analyzeCurrentBehavior, startTracking, stopTracking } = useBotDetection();
+  const [trainingProgress, setTrainingProgress] = useState(isModelLoading ? 0 : 100);
   const [solvedCaptcha, setSolvedCaptcha] = useState<string | null>(null);
   const [botDetectionResult, setBotDetectionResult] = useState<{
     isBot: boolean;
     confidence: number;
   } | null>(null);
-  const [behaviorTracker] = useState(() => new BehaviorTracker());
   const [statusMessage, setStatusMessage] = useState('Loading model...');
   const [sampleCaptchaText] = useState('ACME42');
 
   useEffect(() => {
-    initializeModel();
-    behaviorTracker.startTracking();
+    startTracking();
+
+    if (!isModelLoading && model) {
+      setTrainingProgress(100);
+      setStatusMessage('Model loaded successfully!');
+    } else if (isModelLoading) {
+      setStatusMessage('Training model with 8000 synthetic samples...');
+      const progressInterval = setInterval(() => {
+        setTrainingProgress((prev) => Math.min(prev + 2, 95));
+      }, 200);
+      return () => clearInterval(progressInterval);
+    }
 
     return () => {
-      behaviorTracker.stopTracking();
+      stopTracking();
     };
-  }, [behaviorTracker]);
-
-  const initializeModel = async () => {
-    try {
-      setStatusMessage('Checking for saved model...');
-      let trainedModel = await loadModel();
-
-      if (!trainedModel) {
-        setStatusMessage('Training model with 8000 synthetic samples...');
-        trainedModel = await trainModel(8000, 50, 32);
-        await saveModel(trainedModel);
-        setStatusMessage('Model trained and saved!');
-      } else {
-        setStatusMessage('Model loaded successfully!');
-      }
-
-      setModel(trainedModel);
-      setIsLoading(false);
-      setTrainingProgress(100);
-    } catch (error) {
-      console.error('Error initializing model:', error);
-      setStatusMessage('Error initializing model');
-      setIsLoading(false);
-    }
-  };
+  }, [isModelLoading, model, startTracking, stopTracking]);
 
   const solveCaptcha = async () => {
     setSolvedCaptcha(null);
