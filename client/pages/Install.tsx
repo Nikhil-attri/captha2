@@ -56,7 +56,13 @@ export default function Install() {
                   <p className="text-slate-600 mb-4">
                     Click the button below to go to the Chrome Web Store and add AccessCaptcha to your browser.
                   </p>
-                  <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  <Button
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                    onClick={() => {
+                      // In a real app, this would link to the Chrome Web Store
+                      alert('Open Chrome Web Store: https://chrome.google.com/webstore/detail/accesscaptcha\n\nIn production, this button would redirect to the Chrome Web Store listing.');
+                    }}
+                  >
                     <Chrome className="w-5 h-5 mr-2" />
                     Add to Chrome
                   </Button>
